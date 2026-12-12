@@ -66,6 +66,11 @@ Dokumente wie der Anamnesebogen erscheinen als kleiner Papierstapel.
 Farbtöne (`sand`, `mint`, `sky`, `lilac`, `rose`, `cloud`) und Radien stehen als Tokens in
 `src/styles/global.css`. Alle Verläufe sind auf WCAG-AA-Kontrast für den Text geprüft.
 
+## Vor dem Livegang
+
+Platzhalter in `src/data/operator.ts` ausfüllen (Impressum, Datenschutz) und die offenen Punkte in
+[docs/rechtliches.md](docs/rechtliches.md) klären. Im Code sind sie mit `RECHTLICH PRÜFEN` markiert.
+
 ## Warum diese Entscheidungen?
 
 - **Astro**: liefert standardmäßig fertiges HTML ohne JavaScript aus. Die Seite ist dadurch sehr schnell.
