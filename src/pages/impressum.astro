@@ -1,12 +1,36 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { operator } from '../data/operator';
+// RECHTLICH PRÜFEN: Alle Angaben kommen aus src/data/operator.ts und sind Platzhalter.
 ---
+<LegalLayout title="Impressum">
+  <p>
+    Diese Website ist ein privates Demo- und Lernprojekt. Die dargestellte Zahnarztpraxis
+    „Zahnärzte am Lindenplatz“ existiert nicht. Personen, Adresse und Telefonnummer der Praxis
+    sind erfunden. Es werden keine Behandlungen angeboten und keine Termine vergeben.
+  </p>
 
-<BaseLayout title="Impressum">
-  <section class="section">
-    <div class="container">
-      <h1 class="section-title">Impressum</h1>
-      <p>Platzhalter: Diese Seite wird in einem späteren Schritt ausgearbeitet.</p>
-    </div>
-  </section>
-</BaseLayout>
+  <h2>Angaben gemäß § 5 DDG</h2>
+  {/* RECHTLICH PRÜFEN: Ist das Demo-Projekt "geschäftsmäßig" im Sinne des § 5 DDG? Die Angaben stehen vorsorglich hier. */}
+  <address>
+    {operator.name}<br />
+    {operator.street}<br />
+    {operator.city}
+  </address>
+
+  <h2>Kontakt</h2>
+  <p>
+    E-Mail: {operator.email}<br />
+    Telefon: {operator.phone}
+  </p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  {/* RECHTLICH PRÜFEN: Nur nötig bei journalistisch-redaktionellen Inhalten. Für eine reine Demo eventuell entbehrlich. */}
+  <p>{operator.name}, Anschrift wie oben</p>
+
+  <h2>Hinweis zu den Inhalten</h2>
+  <p>
+    Texte, Illustrationen und Gestaltung dieser Seite wurden für das Projekt selbst erstellt. Die
+    Gesundheitsinformationen sind allgemeine Beispieltexte und ersetzen keine zahnärztliche Beratung.
+  </p>
+</LegalLayout>
