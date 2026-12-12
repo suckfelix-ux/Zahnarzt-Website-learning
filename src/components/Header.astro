@@ -1,0 +1,186 @@
+---
+import Logo from './Logo.astro';
+import { navigation, practice } from '../data/practice';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label={`${practice.name}, zur Startseite`}>
+      <Logo />
+      <span class="brand-name">{practice.name}</span>
+    </a>
+
+    <!--
+      Mobile-Menü mit "Progressive Enhancement":
+      Ohne JavaScript ist die Navigation einfach immer sichtbar.
+      Erst wenn das Skript läuft, wird sie auf kleinen Bildschirmen eingeklappt.
+    -->
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="hauptnavigation"
+      hidden
+    >
+      <span class="visually-hidden">Menü</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        ></path>
+      </svg>
+    </button>
+
+    <nav id="hauptnavigation" class="site-nav" aria-label="Hauptnavigation">
+      <ul role="list">
+        {
+          navigation.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="button button--primary nav-cta" href={practice.phone.href}>
+        Termin: {practice.phone.display}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Astro bündelt dieses Skript automatisch und lädt es nicht-blockierend.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = header?.querySelector<HTMLElement>('.site-nav');
+
+  if (header && toggle && nav) {
+    header.dataset['enhanced'] = 'true';
+    toggle.hidden = false;
+
+    const setOpen = (open: boolean): void => {
+      toggle.setAttribute('aria-expanded', String(open));
+      header.dataset['open'] = String(open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Nach Klick auf einen Link oder mit Escape wieder schließen
+    nav.addEventListener('click', (event) => {
+      if (event.target instanceof HTMLAnchorElement) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.dataset['open'] === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(251 252 251 / 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    min-height: 4.25rem;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: var(--space-lg);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav ul a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .site-nav ul a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .nav-cta {
+    font-size: var(--text-sm);
+  }
+
+  .menu-toggle {
+    display: none;
+    padding: var(--space-xs);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  /* Kleine Bildschirme */
+  @media (max-width: 52rem) {
+    /* Ohne JS: Navigation umbrechen statt verstecken */
+    .site-nav {
+      flex-wrap: wrap;
+      padding-bottom: var(--space-sm);
+    }
+
+    .site-header[data-enhanced='true'] .menu-toggle:not([hidden]) {
+      display: inline-flex;
+    }
+
+    .site-header[data-enhanced='true'] .site-nav {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      padding-block: var(--space-sm) var(--space-lg);
+    }
+
+    .site-header[data-enhanced='true'][data-open='true'] .site-nav {
+      display: flex;
+    }
+
+    .site-header[data-enhanced='true'] .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .site-header[data-enhanced='true'] .site-nav ul a {
+      display: block;
+      padding-block: var(--space-sm);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav-cta {
+      justify-content: center;
+    }
+  }
+</style>
