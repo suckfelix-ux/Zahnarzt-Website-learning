@@ -4,8 +4,10 @@
  * Jede Seite gibt nur Titel und Beschreibung mit, der Rest ist hier zentral.
  */
 import '../styles/global.css';
+import DemoNotice from '../components/DemoNotice.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import MobileActions from '../components/MobileActions.astro';
 import { practice } from '../data/practice';
 
 interface Props {
@@ -29,7 +31,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0f6e68" />
+    <meta name="theme-color" content="#1b2c4f" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Vorschau beim Teilen (Messenger, Social Media) -->
@@ -42,11 +44,13 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
   <body>
     <!-- Erstes fokussierbares Element: Tastatur-Nutzer springen direkt zum Inhalt -->
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <DemoNotice />
     <Header />
     <main id="inhalt" tabindex="-1">
       <slot />
     </main>
     <Footer />
+    <MobileActions />
   </body>
 </html>
 

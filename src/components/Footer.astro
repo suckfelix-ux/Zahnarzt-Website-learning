@@ -36,8 +36,10 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="container footer-bottom">
-    <p>© {year} {practice.name}. Fiktive Praxis, Lernprojekt.</p>
-    <!-- Impressum und Datenschutz sind in Deutschland Pflicht; Seiten folgen. -->
+    <p>
+      © {year} Lernprojekt. <strong>Demo-Projekt: „{practice.name}“ ist keine echte Zahnarztpraxis,
+      es gibt keine Behandlungen und keine Termine.</strong>
+    </p>
     <ul role="list" class="legal">
       <li><a href="/impressum">Impressum</a></li>
       <li><a href="/datenschutz">Datenschutz</a></li>
@@ -47,7 +49,7 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer {
-    margin-top: var(--space-2xl);
+    margin-top: var(--space-lg);
     padding-block: var(--space-xl) var(--space-lg);
     background: var(--color-primary-strong);
     color: #e6f0ef;

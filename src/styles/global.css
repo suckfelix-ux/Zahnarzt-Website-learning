@@ -9,19 +9,26 @@
  */
 
 :root {
-  /* Farben: ruhiges Petrol als Hauptfarbe, warmer Sandton als Akzent */
-  --color-primary: #0f6e68; /* Kontrast auf Weiß ca. 5,9 : 1 (WCAG AA) */
-  --color-primary-strong: #0a4f4b;
-  --color-primary-soft: #e3f1ef;
-  --color-accent: #f2c894;
-  --color-accent-soft: #fbf1e4;
-  --color-text: #1b2a2a;
-  --color-text-muted: #4a5c5b;
-  --color-bg: #fbfcfb;
+  /*
+   * Farben: tiefes Navy als Hauptfarbe, Champagner-Gold als Akzent.
+   * Wenige Farben, viel ruhige Fläche: das wirkt hochwertig und aufgeräumt.
+   * Kontraste auf --color-bg: Text 15:1, gedämpfter Text 6,9:1, Bronze 5,6:1.
+   */
+  --color-primary: #1b2c4f;
+  --color-primary-strong: #121d36;
+  --color-primary-soft: #e9ecf3;
+  --color-accent: #d9c08f; /* Champagner, nur auf Navy als Text (7:1) */
+  --color-accent-soft: #f3ebdc;
+  --color-bronze: #7a5c24; /* Gold-Ton, der auch auf hellem Grund AA schafft */
+  --color-text: #141c2e;
+  --color-text-muted: #4a5468;
+  --color-bg: #f7f4ee;
   --color-surface: #ffffff;
-  --color-border: #d9e3e1;
+  --color-border: #e4ddd0;
 
   /* Schrift */
+  /* Serifenschrift nur für Überschriften: der "edle" Akzent, ohne Download */
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   /* clamp(min, bevorzugt, max): wächst flüssig mit der Bildschirmbreite */
   --text-sm: 0.875rem;
@@ -41,6 +48,19 @@
 
   --radius-md: 0.75rem;
   --radius-lg: 1.25rem;
+
+  /*
+   * Bento-Design (gilt für die ganze Seite): helle, abgerundete Kacheln mit
+   * weichem Verlauf. Bewusst nur 4 Töne, damit es einheitlich bleibt:
+   * ivory (Standard), sand (warm), navy (dunkle Akzentkachel), alert (nur Notfall).
+   */
+  --radius-tile: 1.75rem;
+  --bento-gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  --gradient-ivory: linear-gradient(160deg, #ffffff 0%, #f6f2ea 100%);
+  --gradient-sand: linear-gradient(160deg, #fbf7f0 0%, #efe4d0 100%);
+  --gradient-navy: linear-gradient(160deg, #22335a 0%, #121d36 100%);
+  --gradient-alert: linear-gradient(160deg, #fff7f5 0%, #fbe3df 100%);
+  --color-alert: #a3261d; /* Notfall-Rot, auf allen hellen Tönen > 5,8 : 1 */
   --shadow-sm: 0 1px 2px rgb(16 42 40 / 0.06), 0 2px 8px rgb(16 42 40 / 0.05);
   --container: 72rem;
 
@@ -85,6 +105,13 @@ img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 h1,
@@ -133,6 +160,68 @@ a:hover {
   max-width: 40rem;
   color: var(--color-text-muted);
   margin-bottom: var(--space-xl);
+}
+
+/*
+ * Bento-Raster: 1 Spalte auf dem Handy, 2 auf dem Tablet, 4 am Desktop.
+ * "dense" füllt Lücken mit kleineren Kacheln auf, damit nichts leer bleibt.
+ * Wie breit/hoch eine Kachel ist, legt die Komponente Tile.astro fest.
+ */
+.bento {
+  display: grid;
+  gap: var(--bento-gap);
+  grid-template-columns: 1fr;
+  grid-auto-flow: dense;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .bento {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Kleine Überschrift über Kachel-Titeln: Bronze, gesperrt, Großbuchstaben */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-bronze);
+}
+
+/* Liste mit Häkchen; das Häkchen ist eine Inline-SVG, kein Icon-Font */
+.checks {
+  display: grid;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.checks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 1.1rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-bronze)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 80% no-repeat;
 }
 
 /* Nur für Screenreader sichtbar */

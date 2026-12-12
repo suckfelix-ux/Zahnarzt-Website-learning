@@ -1,0 +1,56 @@
+---
+/**
+ * Rahmen für Rechtstexte (Impressum, Datenschutz): eine breite helle Kachel
+ * mit gut lesbarer Zeilenlänge.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Tile from '../components/bento/Tile.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<BaseLayout title={title} description={`${title} des Demo-Projekts`}>
+  <div class="container bento page">
+    <Tile as="article" tone="ivory" cols={4} class="legal">
+      <h1>{title}</h1>
+      <slot />
+    </Tile>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+
+  .legal {
+    gap: 0;
+  }
+
+  .legal > :global(*) {
+    max-width: 44rem;
+  }
+
+  h1 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-lg);
+  }
+
+  .legal :global(h2) {
+    margin-block: var(--space-xl) var(--space-xs);
+  }
+
+  .legal :global(p),
+  .legal :global(ul) {
+    margin-bottom: var(--space-sm);
+  }
+
+  .legal :global(address) {
+    font-style: normal;
+    margin-bottom: var(--space-sm);
+  }
+</style>

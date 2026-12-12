@@ -1,0 +1,145 @@
+---
+/**
+ * Vorlage für alle Leistungsseiten (Landingpages).
+ *
+ * getStaticPaths baut beim Build eine Seite pro Leistung, die in
+ * src/data/practice.ts ein "landing"-Objekt hat. Neue Landingpage =
+ * dort Inhalte ergänzen, hier ändert sich nichts.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tile from '../../components/bento/Tile.astro';
+import Faq from '../../components/Faq.astro';
+import { appointmentHref, practice, services, type ServiceLanding } from '../../data/practice';
+
+export const getStaticPaths = (() =>
+  services.flatMap((service) =>
+    service.landing
+      ? [{ params: { slug: service.slug }, props: { title: service.title, landing: service.landing } }]
+      : [],
+  )) satisfies GetStaticPaths;
+
+interface Props {
+  title: string;
+  landing: ServiceLanding;
+}
+
+const { title, landing } = Astro.props;
+---
+
+<BaseLayout title={title} description={landing.description}>
+  <div class="container bento page">
+    <Tile as="section" cols={4} class="intro" aria-labelledby="landing-title">
+      <nav aria-label="Brotkrümelnavigation" class="breadcrumb">
+        <a href="/">Startseite</a> / <a href="/#leistungen">Leistungen</a> / <span aria-current="page"
+          >{title}</span
+        >
+      </nav>
+      <p class="kicker">{title}</p>
+      <h1 id="landing-title">{landing.headline}</h1>
+      <p class="lead">{landing.intro}</p>
+      <div class="actions">
+        <a class="button button--primary" href={appointmentHref}>Beratungstermin anfragen</a>
+        <a class="button button--ghost" href={practice.phone.href}>Anrufen: {practice.phone.display}</a>
+      </div>
+    </Tile>
+
+    <Tile as="section" tone="sand" cols={2} aria-labelledby="nutzen-title">
+      <p class="kicker">Ihre Vorteile</p>
+      <h2 id="nutzen-title">Warum es sich lohnt</h2>
+      <ul role="list" class="checks">
+        {landing.benefits.map((benefit) => <li>{benefit}</li>)}
+      </ul>
+    </Tile>
+
+    <Tile as="section" tone="navy" cols={2} aria-labelledby="ablauf-title">
+      <p class="kicker">Ablauf</p>
+      <h2 id="ablauf-title">Schritt für Schritt</h2>
+      <ol class="steps">
+        {
+          landing.steps.map((step) => (
+            <li>
+              <strong>{step.title}</strong>
+              <span>{step.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </Tile>
+
+    <Tile as="section" cols={3} aria-labelledby="fragen-title">
+      <p class="kicker">Häufige Fragen</p>
+      <h2 id="fragen-title">Was Patienten uns fragen</h2>
+      <Faq items={landing.faq} />
+    </Tile>
+
+    <Tile as="section" tone="sand" class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Noch Fragen?</h2>
+      <p>Im Beratungsgespräch klären wir alles in Ruhe, ganz ohne Verpflichtung.</p>
+      <a class="button button--primary" href={appointmentHref}>Termin anfragen</a>
+      <a href={practice.phone.href}>oder anrufen: {practice.phone.display}</a>
+    </Tile>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+
+  .intro {
+    padding-block: clamp(2rem, 1.5rem + 3vw, 4rem);
+  }
+
+  .breadcrumb {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  h1 {
+    max-width: 22ch;
+    font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+    line-height: 1.1;
+  }
+
+  .lead {
+    max-width: 40rem;
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-xs);
+  }
+
+  .steps {
+    display: grid;
+    gap: var(--space-sm);
+    padding-left: 1.25rem;
+  }
+
+  .steps li::marker {
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .steps strong,
+  .steps span {
+    display: block;
+  }
+
+  .steps span {
+    color: var(--color-text-muted);
+  }
+
+  .cta {
+    justify-content: center;
+  }
+
+  .cta .button {
+    align-self: flex-start;
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+/**
+ * Feste Aktionsleiste am unteren Rand, nur auf dem Handy.
+ * Reines CSS, kein JavaScript: Anrufen und Termin sind immer einen Daumen entfernt.
+ */
+import { appointmentHref, practice } from '../data/practice';
+---
+
+<nav class="mobile-actions" aria-label="Schnellkontakt">
+  <a class="button button--primary" href={practice.phone.href}>Anrufen</a>
+  <a class="button button--ghost" href={appointmentHref}>Termin anfragen</a>
+</nav>
+
+<style>
+  .mobile-actions {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-md) calc(var(--space-xs) + env(safe-area-inset-bottom));
+    background: rgb(247 244 238 / 0.95);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .button {
+    justify-content: center;
+    padding-inline: 0.5em;
+    white-space: nowrap;
+  }
+
+  /* Platz schaffen, damit die Leiste den Footer nicht verdeckt */
+  :global(body) {
+    padding-bottom: 4.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .mobile-actions {
+      display: none;
+    }
+
+    :global(body) {
+      padding-bottom: 0;
+    }
+  }
+</style>

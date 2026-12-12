@@ -1,14 +1,374 @@
 ---
+/**
+ * Startseite: wenige, große Kacheln mit viel Luft.
+ * Reihenfolge im Code = Reihenfolge auf dem Handy: Slogan und Termin,
+ * dann sofort der Notfall, danach Leistungen und alles Weitere.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
-import Team from '../components/Team.astro';
-import HoursContact from '../components/HoursContact.astro';
+import Tile from '../components/bento/Tile.astro';
+import PaperStack from '../components/bento/PaperStack.astro';
+import Faq from '../components/Faq.astro';
+import {
+  appointmentHref,
+  faq,
+  firstVisitSteps,
+  openingHours,
+  practice,
+  promises,
+  services,
+  team,
+} from '../data/practice';
+
+const { text, emphasis } = practice.tagline;
+const [beforeEmphasis, afterEmphasis] = text.split(emphasis);
 ---
 
 <BaseLayout>
-  <Hero />
-  <Services />
-  <Team />
-  <HoursContact />
+  <div class="container bento page">
+    <Tile as="section" cols={4} class="hero" aria-labelledby="hero-title">
+      <p class="kicker">Zahnarztpraxis in {practice.address.city}</p>
+      <!-- Reiner Text als größtes Element: sofort sichtbar, gut für LCP -->
+      <h1 id="hero-title">{beforeEmphasis}<em>{emphasis}</em>{afterEmphasis}</h1>
+      <p class="lead">{practice.description}</p>
+      <div class="actions">
+        <a class="button button--primary" href={appointmentHref}>Termin anfragen</a>
+        <a class="button button--ghost" href={practice.phone.href}>
+          Anrufen: {practice.phone.display}
+        </a>
+      </div>
+      <!-- Ehrliche Versprechen statt Sternebewertungen -->
+      <ul role="list" class="checks promises">
+        {promises.map((promise) => <li>{promise}</li>)}
+      </ul>
+    </Tile>
+
+    <Tile as="section" tone="alert" cols={2} class="emergency" aria-labelledby="notfall-title">
+      <p class="kicker">Notfall</p>
+      <h2 id="notfall-title">Akute Zahnschmerzen?</h2>
+      <p>Rufen Sie direkt an. Schmerzpatienten bekommen noch am selben Tag einen Termin.</p>
+      <a class="button button--alert" href={practice.phone.href}>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"
+          ></path>
+        </svg>
+        Notfall: {practice.phone.display}
+      </a>
+      <p class="small">Nachts und am Wochenende hilft der zahnärztliche Notdienst Ihrer Region.</p>
+    </Tile>
+
+    <Tile as="section" id="sprechzeiten" aria-labelledby="sprechzeiten-title">
+      <h2 id="sprechzeiten-title" class="kicker">Sprechzeiten</h2>
+      <table>
+        <caption class="visually-hidden">Öffnungszeiten der Praxis</caption>
+        <tbody>
+          {
+            openingHours.map((entry) => (
+              <tr>
+                <th scope="row">{entry.days}</th>
+                <td>{entry.hours ?? 'geschlossen'}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </Tile>
+
+    <Tile as="section" id="kontakt" aria-labelledby="kontakt-title">
+      <h2 id="kontakt-title" class="kicker">Kontakt</h2>
+      <address>
+        <strong>{practice.name}</strong><br />
+        {practice.address.street}<br />
+        {`${practice.address.zip} ${practice.address.city}`}
+      </address>
+      <p>
+        <a href={practice.phone.href}>{practice.phone.display}</a><br />
+        <a href={`mailto:${practice.email}`}>{practice.email}</a>
+      </p>
+    </Tile>
+
+    <Tile as="section" cols={4} id="leistungen" aria-labelledby="leistungen-title">
+      <p class="kicker">Leistungen</p>
+      <h2 id="leistungen-title">Von der Vorsorge bis zum Implantat</h2>
+      <ul role="list" class="services">
+        {
+          services.map((service) => (
+            <li class:list={['service', { 'service--link': service.landing }]}>
+              <h3>
+                {service.landing ? (
+                  <a href={`/leistungen/${service.slug}`}>{service.title}</a>
+                ) : (
+                  service.title
+                )}
+              </h3>
+              <p>{service.summary}</p>
+              {service.landing && (
+                <span class="more" aria-hidden="true">
+                  Mehr erfahren →
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </Tile>
+
+    <Tile as="section" tone="navy" cols={2} id="erster-besuch" aria-labelledby="besuch-title">
+      <p class="kicker">Neu bei uns</p>
+      <h2 id="besuch-title">Ihr erster Besuch</h2>
+      <ol class="steps">
+        {firstVisitSteps.map((step) => <li>{step}</li>)}
+      </ol>
+      <PaperStack label="Anamnesebogen" note="Liegt in der Praxis bereit, wir helfen beim Ausfüllen." />
+    </Tile>
+
+    <Tile as="section" tone="sand" cols={2} aria-labelledby="angst-title">
+      <p class="kicker">Ohne Druck</p>
+      <h2 id="angst-title">Lange nicht beim Zahnarzt?</h2>
+      <p>Egal, wie lange es her ist: Wir fangen gemeinsam an, in Ihrem Tempo und ohne Vorwurf.</p>
+      <a class="button button--ghost push-down" href="/leistungen/angstpatienten">
+        So helfen wir bei Zahnarztangst
+      </a>
+    </Tile>
+
+    <Tile as="section" cols={2} id="team" aria-labelledby="team-title">
+      <p class="kicker">Team</p>
+      <h2 id="team-title">Vertraute Gesichter</h2>
+      <ul role="list" class="team">
+        {
+          team.map((member) => (
+            <li>
+              {/* Platzhalter mit Initialen, bis eigene Illustrationen da sind */}
+              <span class="avatar" aria-hidden="true">
+                {member.initials}
+              </span>
+              <span>
+                <strong>{member.name}</strong>
+                <span class="small">{member.role}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </Tile>
+
+    <Tile as="section" cols={2} id="faq" aria-labelledby="faq-title">
+      <p class="kicker">Häufige Fragen</p>
+      <h2 id="faq-title">Gut zu wissen</h2>
+      <Faq items={faq} />
+    </Tile>
+  </div>
 </BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+
+  .small {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .push-down {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  /* Hero: zentriert, große Serifenschrift, viel Luft (Vorbild: ruhige Premium-Seiten) */
+  .hero {
+    align-items: center;
+    padding-block: clamp(2rem, 1rem + 5vw, 6rem);
+    text-align: center;
+  }
+
+  h1 {
+    max-width: 18ch;
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+    line-height: 1.05;
+  }
+
+  h1 em {
+    color: var(--color-bronze);
+  }
+
+  .lead {
+    max-width: 38rem;
+    margin-bottom: var(--space-sm);
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+  }
+
+  /* Auf dem Handy ausblenden, damit die Notfall-Kachel früher sichtbar ist */
+  .promises {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .promises {
+      display: flex;
+    }
+  }
+
+  .promises {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs) var(--space-lg);
+    margin-top: var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-align: left;
+  }
+
+  /* Notfall: das einzige Rot der Seite, damit es sofort auffällt */
+  .emergency .kicker,
+  .emergency h2 {
+    color: var(--color-alert);
+  }
+
+  .button--alert {
+    align-self: flex-start;
+    background: var(--color-alert);
+    color: #fff;
+    font-size: var(--text-lg);
+  }
+
+  .button--alert:hover {
+    background: #7d1c15;
+    color: #fff;
+  }
+
+  /* Sprechzeiten */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  th,
+  td {
+    padding-block: var(--space-xs);
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    font-weight: 500;
+  }
+
+  td {
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  /* Leistungen: Karten; die mit eigener Seite sind komplett klickbar */
+  .services {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    margin-top: var(--space-sm);
+    padding: 0;
+    list-style: none;
+  }
+
+  .service {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-lg);
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+  }
+
+  .service h3 {
+    font-size: var(--text-base);
+  }
+
+  .service h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Der Link deckt per ::after die ganze Karte ab: großer Klickbereich, ein Tab-Stopp */
+  .service h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .service p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .service--link {
+    background: var(--color-accent-soft);
+  }
+
+  .service--link:hover {
+    box-shadow: inset 0 0 0 1px var(--color-bronze);
+  }
+
+  .more {
+    margin-top: auto;
+    padding-top: var(--space-xs);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-bronze);
+  }
+
+  /* Erster Besuch (dunkle Kachel) */
+  .steps {
+    display: grid;
+    gap: var(--space-xs);
+    padding-left: 1.25rem;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  .steps li::marker {
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  /* Team */
+  .team {
+    display: grid;
+    gap: var(--space-md);
+    padding: 0;
+    list-style: none;
+  }
+
+  .team li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    line-height: 1.35;
+  }
+
+  .avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.25rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-accent);
+    font-family: var(--font-serif);
+    font-weight: 600;
+  }
+</style>

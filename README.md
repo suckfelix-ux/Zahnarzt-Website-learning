@@ -39,7 +39,8 @@ Dann im Browser <http://localhost:4321> öffnen. Änderungen an Dateien erschein
 ```text
 public/              Dateien, die 1:1 ausgeliefert werden (z. B. favicon.svg)
 src/
-  components/        Wiederverwendbare Bausteine (Header, Footer, Hero, ...)
+  components/        Wiederverwendbare Bausteine (Header, Footer, ...)
+    bento/           Design-Bausteine: Tile (Kachel) und PaperStack (Dokument)
   data/practice.ts   Alle Praxisdaten an einer Stelle (Name, Zeiten, Team, ...)
   layouts/           Seitengerüst mit <head>, Header und Footer
   pages/             Jede Datei hier wird eine Seite (index.astro = Startseite)
@@ -47,6 +48,34 @@ src/
 astro.config.mjs     Astro-Einstellungen
 tsconfig.json        TypeScript im strengsten Modus
 ```
+
+## Design: helles Bento-Layout
+
+Alle Seiten bestehen aus abgerundeten Kacheln unterschiedlicher Größe in einem Raster
+(1 Spalte Handy, 2 Tablet, 4 Desktop). Jede Kachel hat einen weichen Farbverlauf.
+Farben: tiefes Navy und Champagner-Gold, Überschriften in Serifenschrift (Systemschrift, kein Download).
+Dokumente wie der Anamnesebogen erscheinen als kleiner Papierstapel.
+
+```astro
+<div class="container bento">
+  <Tile tone="sand" cols={2} rows={2} as="section">…</Tile>
+  <Tile tone="alert">Nur für Notfälle</Tile>
+  <PaperStack label="Anamnesebogen" note="PDF, 1 Seite" href="/anamnese.pdf" />
+</div>
+```
+
+Farbtöne (`ivory`, `sand`, `navy`, `alert`) und Radien stehen als Tokens in
+`src/styles/global.css`. Alle Verläufe sind auf WCAG-AA-Kontrast für den Text geprüft.
+
+## Leistungsseiten (Landingpages)
+
+`src/pages/leistungen/[slug].astro` ist eine Vorlage. Jede Leistung in `src/data/practice.ts`
+mit einem `landing`-Objekt bekommt automatisch eine eigene Seite, z. B. `/leistungen/implantate`.
+
+## Vor dem Livegang
+
+Platzhalter in `src/data/operator.ts` ausfüllen (Impressum, Datenschutz) und die offenen Punkte in
+[docs/rechtliches.md](docs/rechtliches.md) klären. Im Code sind sie mit `RECHTLICH PRÜFEN` markiert.
 
 ## Warum diese Entscheidungen?
 

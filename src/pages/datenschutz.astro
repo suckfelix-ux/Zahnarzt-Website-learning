@@ -1,12 +1,64 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { operator } from '../data/operator';
+// RECHTLICH PRÜFEN: Diese Erklärung beschreibt den technischen Stand vom Dezember 2026:
+// statische Seite, keine Cookies, kein Tracking, keine externen Schriften oder Inhalte.
+// Bei jedem neuen Tool (Analytics, Karte, Formular, Buchung, Fonts) MUSS sie ergänzt werden.
 ---
+<LegalLayout title="Datenschutzerklärung">
+  <h2>1. Verantwortlicher</h2>
+  <address>
+    {operator.name}<br />
+    {operator.street}<br />
+    {operator.city}<br />
+    E-Mail: {operator.email}
+  </address>
+  <p>
+    Diese Website ist ein Demo-Projekt. Die dargestellte Zahnarztpraxis gibt es nicht. Bitte senden
+    Sie über diese Seite keine Gesundheitsdaten.
+  </p>
 
-<BaseLayout title="Datenschutz">
-  <section class="section">
-    <div class="container">
-      <h1 class="section-title">Datenschutz</h1>
-      <p>Platzhalter: Diese Seite wird in einem späteren Schritt ausgearbeitet.</p>
-    </div>
-  </section>
-</BaseLayout>
+  <h2>2. Das Wichtigste in Kürze</h2>
+  <ul>
+    <li>Diese Website setzt <strong>keine Cookies</strong> und speichert nichts auf Ihrem Gerät.</li>
+    <li>Es gibt <strong>kein Tracking</strong> und keine Analyse-Tools.</li>
+    <li>
+      Es werden <strong>keine externen Inhalte</strong> geladen, auch keine Schriften (z. B. Google
+      Fonts). Alle Dateien kommen vom selben Server, die Schrift ist die Ihres Geräts.
+    </li>
+  </ul>
+
+  <h2>3. Hosting und Server-Logdateien</h2>
+  {/* RECHTLICH PRÜFEN: Anbieter, Serverstandort, Drittlandübermittlung und Auftragsverarbeitungsvertrag (Art. 28 DSGVO) nach Wahl des Hosters eintragen. */}
+  <p>Diese Website wird gehostet bei: {operator.hosting}.</p>
+  <p>
+    Beim Aufruf der Seite verarbeitet der Server automatisch technisch notwendige Daten: IP-Adresse,
+    Datum und Uhrzeit, aufgerufene Seite, übertragene Datenmenge, Browser und Betriebssystem sowie die
+    zuvor besuchte Seite. Das ist nötig, um die Seite auszuliefern und sie vor Missbrauch zu schützen.
+  </p>
+  <p>
+    Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren,
+    funktionierenden Angebot). Die Logdateien werden nach {operator.logRetention} gelöscht.
+  </p>
+
+  <h2>4. Kontakt per E-Mail oder Telefon</h2>
+  {/* RECHTLICH PRÜFEN: Gilt für Nachrichten an den Betreiber. Die Praxis-Kontaktdaten der Demo zeigen auf example.com bzw. eine erfundene Nummer. */}
+  <p>
+    Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Angaben nur, um Ihre Anfrage zu
+    beantworten (Art. 6 Abs. 1 lit. b und f DSGVO), und löschen sie, wenn die Anfrage erledigt ist.
+    Die E-Mail-Adresse und Telefonnummer der fiktiven Praxis sind nicht erreichbar, dort kommt keine
+    Nachricht an.
+  </p>
+
+  <h2>5. Ihre Rechte</h2>
+  <p>Sie haben jederzeit das Recht auf</p>
+  <ul>
+    <li>Auskunft über Ihre gespeicherten Daten (Art. 15 DSGVO),</li>
+    <li>Berichtigung (Art. 16), Löschung (Art. 17) und Einschränkung der Verarbeitung (Art. 18),</li>
+    <li>Datenübertragbarkeit (Art. 20) und Widerspruch gegen die Verarbeitung (Art. 21),</li>
+    <li>Beschwerde bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO).</li>
+  </ul>
+  <p>Eine formlose E-Mail an die oben genannte Adresse genügt.</p>
+
+  <p><small>Stand: Dezember 2026</small></p>
+</LegalLayout>
