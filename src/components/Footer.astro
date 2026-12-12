@@ -1,0 +1,103 @@
+---
+import { navigation, practice } from '../data/practice';
+
+// Wird beim Build berechnet: kein JavaScript im Browser nötig
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-name">{practice.name}</p>
+      <address>
+        {practice.address.street}<br />
+        {`${practice.address.zip} ${practice.address.city}`}
+      </address>
+    </div>
+
+    <div>
+      <p class="footer-heading">Kontakt</p>
+      <p><a href={practice.phone.href}>{practice.phone.display}</a></p>
+      <p><a href={`mailto:${practice.email}`}>{practice.email}</a></p>
+    </div>
+
+    <nav aria-label="Fußzeile">
+      <p class="footer-heading">Seiten</p>
+      <ul role="list">
+        {
+          navigation.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {year} {practice.name}. Fiktive Praxis, Lernprojekt.</p>
+    <!-- Impressum und Datenschutz sind in Deutschland Pflicht; Seiten folgen. -->
+    <ul role="list" class="legal">
+      <li><a href="/impressum">Impressum</a></li>
+      <li><a href="/datenschutz">Datenschutz</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-2xl);
+    padding-block: var(--space-xl) var(--space-lg);
+    background: var(--color-primary-strong);
+    color: #e6f0ef;
+    font-size: var(--text-sm);
+  }
+
+  .site-footer a {
+    color: #fff;
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+
+  .footer-name {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: var(--space-xs);
+  }
+
+  .footer-heading {
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-bottom: var(--space-xs);
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+  }
+
+  .legal {
+    display: flex;
+    gap: var(--space-lg);
+  }
+</style>

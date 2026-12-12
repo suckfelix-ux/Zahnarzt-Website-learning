@@ -1,0 +1,23 @@
+# Build-Ergebnis
+dist/
+.astro/
+
+# Abhängigkeiten
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Umgebungsvariablen (niemals committen, nur .env.example)
+.env
+.env.*
+!.env.example
+
+# Betriebssystem und Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
