@@ -4,6 +4,7 @@
  * Jede Seite gibt nur Titel und Beschreibung mit, der Rest ist hier zentral.
  */
 import '../styles/global.css';
+import DemoNotice from '../components/DemoNotice.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileActions from '../components/MobileActions.astro';
@@ -43,6 +44,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
   <body>
     <!-- Erstes fokussierbares Element: Tastatur-Nutzer springen direkt zum Inhalt -->
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <DemoNotice />
     <Header />
     <main id="inhalt" tabindex="-1">
       <slot />
