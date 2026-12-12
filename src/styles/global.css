@@ -1,0 +1,179 @@
+/*
+ * Globale Styles und Design-Tokens.
+ *
+ * Warum Custom Properties (--variablen)? Farben, Abstände und Schriftgrößen
+ * stehen an einer Stelle. Ein Farbwechsel ist dann eine Zeile, nicht 40.
+ *
+ * Warum keine Webfont? Die System-Schrift ist sofort da: kein Download,
+ * kein Text-Flackern, kein Layout-Springen (gut für LCP und CLS).
+ */
+
+:root {
+  /* Farben: ruhiges Petrol als Hauptfarbe, warmer Sandton als Akzent */
+  --color-primary: #0f6e68; /* Kontrast auf Weiß ca. 5,9 : 1 (WCAG AA) */
+  --color-primary-strong: #0a4f4b;
+  --color-primary-soft: #e3f1ef;
+  --color-accent: #f2c894;
+  --color-accent-soft: #fbf1e4;
+  --color-text: #1b2a2a;
+  --color-text-muted: #4a5c5b;
+  --color-bg: #fbfcfb;
+  --color-surface: #ffffff;
+  --color-border: #d9e3e1;
+
+  /* Schrift */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* clamp(min, bevorzugt, max): wächst flüssig mit der Bildschirmbreite */
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+
+  /* Abstände */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --shadow-sm: 0 1px 2px rgb(16 42 40 / 0.06), 0 2px 8px rgb(16 42 40 / 0.05);
+  --container: 72rem;
+
+  color-scheme: light;
+}
+
+/* Minimaler Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Sprungmarken (z. B. #kontakt) nicht unter dem fixierten Header verstecken */
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-primary-strong);
+}
+
+/* Deutlich sichtbarer Fokus für Tastatur-Nutzer (a11y) */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Hilfsklassen */
+.container {
+  width: min(100% - 2 * var(--space-lg), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.section-title {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.section-intro {
+  max-width: 40rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xl);
+}
+
+/* Nur für Screenreader sichtbar */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.8em 1.4em;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.button--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.button--primary:hover {
+  background: var(--color-primary-strong);
+  color: #fff;
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--color-primary-strong);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.button--ghost:hover {
+  background: var(--color-primary-soft);
+}
