@@ -53,18 +53,24 @@ tsconfig.json        TypeScript im strengsten Modus
 
 Alle Seiten bestehen aus abgerundeten Kacheln unterschiedlicher Größe in einem Raster
 (1 Spalte Handy, 2 Tablet, 4 Desktop). Jede Kachel hat einen weichen Farbverlauf.
+Farben: tiefes Navy und Champagner-Gold, Überschriften in Serifenschrift (Systemschrift, kein Download).
 Dokumente wie der Anamnesebogen erscheinen als kleiner Papierstapel.
 
 ```astro
 <div class="container bento">
-  <Tile tone="mint" cols={2} rows={2} as="section">…</Tile>
-  <Tile tone="rose">Nur für Notfälle</Tile>
+  <Tile tone="sand" cols={2} rows={2} as="section">…</Tile>
+  <Tile tone="alert">Nur für Notfälle</Tile>
   <PaperStack label="Anamnesebogen" note="PDF, 1 Seite" href="/anamnese.pdf" />
 </div>
 ```
 
-Farbtöne (`sand`, `mint`, `sky`, `lilac`, `rose`, `cloud`) und Radien stehen als Tokens in
+Farbtöne (`ivory`, `sand`, `navy`, `alert`) und Radien stehen als Tokens in
 `src/styles/global.css`. Alle Verläufe sind auf WCAG-AA-Kontrast für den Text geprüft.
+
+## Leistungsseiten (Landingpages)
+
+`src/pages/leistungen/[slug].astro` ist eine Vorlage. Jede Leistung in `src/data/practice.ts`
+mit einem `landing`-Objekt bekommt automatisch eine eigene Seite, z. B. `/leistungen/implantate`.
 
 ## Vor dem Livegang
 
