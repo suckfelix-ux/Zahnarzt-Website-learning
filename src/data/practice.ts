@@ -30,6 +30,11 @@ export interface TeamMember {
   readonly initials: string;
 }
 
+export interface FaqItem {
+  readonly question: string;
+  readonly answer: string;
+}
+
 export interface NavItem {
   readonly label: string;
   readonly href: string;
@@ -55,8 +60,9 @@ export const practice = {
 
 export const navigation: readonly NavItem[] = [
   { label: 'Leistungen', href: '/#leistungen' },
+  { label: 'Erster Besuch', href: '/#erster-besuch' },
   { label: 'Team', href: '/#team' },
-  { label: 'Sprechzeiten', href: '/#sprechzeiten' },
+  { label: 'FAQ', href: '/#faq' },
   { label: 'Kontakt', href: '/#kontakt' },
 ];
 
@@ -117,5 +123,45 @@ export const team: readonly TeamMember[] = [
     role: 'Praxismanagement',
     focus: 'Termine, Abrechnung und Ihre Fragen',
     initials: 'LH',
+  },
+];
+
+/** Ablauf beim ersten Termin, kurz und ohne Fachchinesisch */
+export const firstVisitSteps: readonly string[] = [
+  'Kurz anrufen oder per E-Mail einen Termin anfragen.',
+  'Versichertenkarte mitbringen, den Anamnesebogen füllen wir gemeinsam aus.',
+  'In Ruhe untersuchen, Befund erklären und erst dann über Behandlungen sprechen.',
+];
+
+/**
+ * Unsere Versprechen statt Sternebewertungen.
+ * Warum? Die Praxis ist fiktiv. Erfundene Bewertungen wären irreführend
+ * (und bei echten Praxen sogar wettbewerbswidrig).
+ */
+export const promises: readonly string[] = [
+  'Kein Vorwurf, egal wie lange Ihr letzter Besuch her ist.',
+  'Kosten vorher schriftlich, ohne Überraschungen.',
+  'Schmerzpatienten bekommen noch am selben Tag einen Termin.',
+];
+
+export const faq: readonly FaqItem[] = [
+  {
+    question: 'Nehmen Sie neue Patientinnen und Patienten auf?',
+    answer: 'Ja. Rufen Sie uns an oder schreiben Sie eine E-Mail, wir melden uns innerhalb eines Werktags.',
+  },
+  {
+    question: 'Was zahlt die gesetzliche Krankenkasse?',
+    answer:
+      'Kontrolluntersuchungen, Füllungen und viele Behandlungen übernimmt die Kasse. Zuzahlungen besprechen wir immer vorher und geben Ihnen einen schriftlichen Kostenplan.',
+  },
+  {
+    question: 'Ich habe Angst vor dem Zahnarzt. Was nun?',
+    answer:
+      'Sagen Sie es uns gleich bei der Terminvergabe. Wir planen mehr Zeit ein, erklären jeden Schritt und vereinbaren ein Stopp-Zeichen.',
+  },
+  {
+    question: 'Was tun bei Zahnschmerzen am Wochenende?',
+    answer:
+      'Außerhalb unserer Sprechzeiten hilft der zahnärztliche Notdienst Ihrer Region. Die aktuelle Notdienstpraxis finden Sie bei Ihrer Landeszahnärztekammer.',
   },
 ];

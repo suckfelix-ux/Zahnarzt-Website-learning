@@ -1,14 +1,388 @@
 ---
+/**
+ * Startseite als Bento-Raster: jede Information ist eine Kachel.
+ * Reihenfolge im Code = Reihenfolge auf dem Handy, also das Wichtigste zuerst
+ * (Termin, Notfall, Sprechzeiten). Am Desktop ordnet das Raster die Kacheln
+ * nach ihrer Größe an.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
-import Team from '../components/Team.astro';
-import HoursContact from '../components/HoursContact.astro';
+import Tile from '../components/bento/Tile.astro';
+import PaperStack from '../components/bento/PaperStack.astro';
+import HeroIllustration from '../components/HeroIllustration.astro';
+import {
+  faq,
+  firstVisitSteps,
+  openingHours,
+  practice,
+  promises,
+  services,
+  team,
+} from '../data/practice';
+
+const appointmentHref = `mailto:${practice.email}?subject=${encodeURIComponent('Terminanfrage')}`;
 ---
 
 <BaseLayout>
-  <Hero />
-  <Services />
-  <Team />
-  <HoursContact />
+  <div class="container bento page">
+    <Tile as="section" tone="sand" cols={3} rows={2} class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="kicker">Zahnarztpraxis in {practice.address.city}</p>
+        <!-- Reiner Text als größtes Element: sofort sichtbar, gut für LCP -->
+        <h1 id="hero-title">{practice.tagline}</h1>
+        <p class="lead">{practice.description}</p>
+        <div class="actions">
+          <a class="button button--primary" href={appointmentHref}>Termin anfragen</a>
+          <a class="button button--ghost" href={practice.phone.href}>
+            Anrufen: {practice.phone.display}
+          </a>
+        </div>
+      </div>
+      <HeroIllustration />
+    </Tile>
+
+    <Tile as="section" tone="rose" class="emergency" aria-labelledby="notfall-title">
+      <p class="kicker">Notfall</p>
+      <h2 id="notfall-title">Akute Zahnschmerzen?</h2>
+      <p>Rufen Sie direkt an. Schmerzpatienten bekommen noch am selben Tag einen Termin.</p>
+      <a class="button button--alert" href={practice.phone.href}>{practice.phone.display}</a>
+      <p class="small">Nachts und am Wochenende: zahnärztlicher Notdienst Ihrer Region.</p>
+    </Tile>
+
+    <Tile as="section" tone="mint" id="sprechzeiten" aria-labelledby="sprechzeiten-title">
+      <p class="kicker">Sprechzeiten</p>
+      <h2 id="sprechzeiten-title" class="visually-hidden">Sprechzeiten</h2>
+      <!-- Echte Tabelle: Screenreader lesen Tag und Uhrzeit als Paar vor -->
+      <table>
+        <caption class="visually-hidden">Öffnungszeiten der Praxis</caption>
+        <tbody>
+          {
+            openingHours.map((entry) => (
+              <tr>
+                <th scope="row">{entry.days}</th>
+                <td>{entry.hours ?? 'geschlossen'}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </Tile>
+
+    <Tile as="section" tone="sky" cols={2} id="erster-besuch" aria-labelledby="besuch-title">
+      <p class="kicker">Neu bei uns</p>
+      <h2 id="besuch-title">Ihr erster Besuch in drei Schritten</h2>
+      <ol class="steps">
+        {firstVisitSteps.map((step) => <li>{step}</li>)}
+      </ol>
+      <PaperStack label="Anamnesebogen" note="Liegt in der Praxis bereit, wir helfen beim Ausfüllen." />
+    </Tile>
+
+    <Tile as="section" tone="lilac" aria-labelledby="angst-title">
+      <p class="kicker">Ohne Druck</p>
+      <h2 id="angst-title">Lange nicht beim Zahnarzt?</h2>
+      <p>
+        Egal, wie lange es her ist: Wir fangen gemeinsam an, in Ihrem Tempo und ohne Vorwurf.
+      </p>
+      <a class="more" href="#faq">Tipps bei Zahnarztangst</a>
+    </Tile>
+
+    <Tile as="section" tone="cloud" aria-labelledby="versprechen-title">
+      <p class="kicker">Versprochen</p>
+      <h2 id="versprechen-title">Darauf können Sie sich verlassen</h2>
+      <ul role="list" class="checks">
+        {promises.map((promise) => <li>{promise}</li>)}
+      </ul>
+    </Tile>
+
+    <Tile as="section" tone="mint" cols={2} rows={2} id="leistungen" aria-labelledby="leistungen-title">
+      <p class="kicker">Leistungen</p>
+      <h2 id="leistungen-title">Von der Vorsorge bis zum Implantat</h2>
+      <ul role="list" class="services">
+        {
+          services.map((service) => (
+            <li>
+              <h3>{service.title}</h3>
+              <p>{service.summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Tile>
+
+    <Tile as="section" tone="sand" cols={2} id="team" aria-labelledby="team-title">
+      <p class="kicker">Team</p>
+      <h2 id="team-title">Vertraute Gesichter bei jedem Termin</h2>
+      <ul role="list" class="team">
+        {
+          team.map((member) => (
+            <li>
+              {/* Platzhalter mit Initialen, bis eigene Illustrationen da sind */}
+              <span class="avatar" aria-hidden="true">
+                {member.initials}
+              </span>
+              <span>
+                <strong>{member.name}</strong>
+                <span class="small">{member.role}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </Tile>
+
+    <Tile as="section" tone="sky" cols={2} id="kontakt" aria-labelledby="kontakt-title">
+      <p class="kicker">Kontakt</p>
+      <h2 id="kontakt-title">So erreichen Sie uns</h2>
+      <address>
+        <strong>{practice.name}</strong><br />
+        {practice.address.street}, {`${practice.address.zip} ${practice.address.city}`}<br />
+        Telefon: <a href={practice.phone.href}>{practice.phone.display}</a><br />
+        E-Mail: <a href={`mailto:${practice.email}`}>{practice.email}</a>
+      </address>
+    </Tile>
+
+    <Tile as="section" tone="lilac" cols={4} id="faq" aria-labelledby="faq-title">
+      <p class="kicker">Häufige Fragen</p>
+      <h2 id="faq-title">Gut zu wissen</h2>
+      <!-- details/summary: aufklappbar ohne eine Zeile JavaScript, Tastatur inklusive -->
+      <div class="faq">
+        {
+          faq.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </Tile>
+  </div>
 </BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+
+  .kicker {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-primary-strong);
+  }
+
+  .small {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .more {
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--color-primary-strong);
+  }
+
+  /* Hero */
+  .hero {
+    justify-content: center;
+  }
+
+  /* Auf dem Handy zählt jeder Zentimeter: Illustration erst ab Tablet zeigen */
+  .hero :global(.hero-illustration) {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .hero :global(.hero-illustration) {
+      display: block;
+      max-width: 14rem;
+    }
+  }
+
+  @media (min-width: 52rem) {
+    .hero {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      align-items: center;
+    }
+
+    .hero :global(.hero-illustration) {
+      max-width: 20rem;
+    }
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    margin-block: var(--space-xs) var(--space-md);
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 36rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  /* Notfall */
+  .emergency .kicker,
+  .emergency h2 {
+    color: var(--color-alert);
+  }
+
+  .button--alert {
+    align-self: flex-start;
+    background: var(--color-alert);
+    color: #fff;
+  }
+
+  .button--alert:hover {
+    background: #7d1c15;
+    color: #fff;
+  }
+
+  /* Sprechzeiten */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  th,
+  td {
+    padding-block: var(--space-xs);
+    border-bottom: 1px solid rgb(10 79 75 / 0.15);
+    text-align: left;
+    font-weight: 500;
+  }
+
+  td {
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Erster Besuch */
+  .steps {
+    display: grid;
+    gap: var(--space-xs);
+    padding-left: 1.25rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .steps li::marker {
+    font-weight: 700;
+    color: var(--color-primary-strong);
+  }
+
+  /* Versprechen: Häkchen als CSS-Maske, kein Icon-Font nötig */
+  .checks {
+    display: grid;
+    gap: var(--space-xs);
+    padding: 0;
+    list-style: none;
+  }
+
+  .checks li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .checks li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+    width: 1.1rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-primary)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 80% no-repeat;
+  }
+
+  /* Leistungen: kleine weiße Karten in der Kachel */
+  .services {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+    padding: 0;
+    list-style: none;
+  }
+
+  .services li {
+    padding: var(--space-md);
+    background: rgb(255 255 255 / 0.75);
+    border-radius: var(--radius-lg);
+  }
+
+  .services h3 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .services p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* Team */
+  .team {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+    padding: 0;
+    list-style: none;
+  }
+
+  .team li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    line-height: 1.35;
+  }
+
+  .avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.25rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-primary-strong);
+    font-weight: 700;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  /* FAQ */
+  .faq {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  details {
+    background: rgb(255 255 255 / 0.75);
+    border-radius: var(--radius-lg);
+  }
+
+  summary {
+    padding: var(--space-sm) var(--space-md);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  details p {
+    padding: 0 var(--space-md) var(--space-md);
+    color: var(--color-text-muted);
+  }
+</style>
