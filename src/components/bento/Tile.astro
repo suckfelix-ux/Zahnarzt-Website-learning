@@ -4,17 +4,17 @@
  * Gehört in ein Element mit der Klasse "bento" (siehe global.css).
  *
  * Beispiel:
- *   <Tile tone="mint" cols={2} as="section" id="faq">…</Tile>
+ *   <Tile tone="sand" cols={2} as="section" id="faq">…</Tile>
  *
  * Warum eine Komponente statt nur CSS-Klassen? TypeScript prüft die Props:
  * tone="pink" oder cols={5} fällt schon beim Bauen auf, nicht erst im Browser.
  */
 import type { HTMLAttributes } from 'astro/types';
 
-type Tone = 'sand' | 'mint' | 'sky' | 'lilac' | 'rose' | 'cloud';
+type Tone = 'ivory' | 'sand' | 'navy' | 'alert';
 
 interface Props extends HTMLAttributes<'div'> {
-  /** Farbverlauf der Kachel; "rose" ist für Notfälle reserviert */
+  /** Farbverlauf der Kachel; "alert" ist für Notfälle reserviert, "navy" für einzelne dunkle Akzente */
   tone?: Tone;
   /** Breite in Spalten am Desktop (4er-Raster); ab 2 auch auf dem Tablet breit */
   cols?: 1 | 2 | 3 | 4;
@@ -24,12 +24,13 @@ interface Props extends HTMLAttributes<'div'> {
   as?: 'div' | 'section' | 'article' | 'li';
 }
 
-const { tone = 'cloud', cols = 1, rows = 1, as: Tag = 'div', class: className, ...rest } = Astro.props;
+const { tone = 'ivory', cols = 1, rows = 1, as: Tag = 'div', class: className, ...rest } = Astro.props;
 ---
 
 <Tag
   class:list={['tile', className]}
   data-wide={cols > 1 ? '' : undefined}
+  data-tone={tone}
   style={`--cols: ${cols}; --rows: ${rows}; --tile-bg: var(--gradient-${tone});`}
   {...rest}
 >
@@ -42,16 +43,33 @@ const { tone = 'cloud', cols = 1, rows = 1, as: Tag = 'div', class: className, .
     flex-direction: column;
     gap: var(--space-sm);
     min-width: 0;
-    padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+    padding: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
     background: var(--tile-bg);
-    border: 1px solid rgb(255 255 255 / 0.7);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-tile);
     box-shadow: var(--shadow-sm);
   }
 
   /* Einheitliche Überschriften in allen Kacheln */
-  .tile :global(h2) {
-    font-size: var(--text-lg);
+  .tile :global(h2:not(.kicker)) {
+    font-size: var(--text-xl);
+  }
+
+  /* Dunkle Kachel: heller Text, Champagner statt Navy für Akzente und Fokus */
+  .tile[data-tone='navy'] {
+    border-color: transparent;
+    color: #fff;
+    --color-text-muted: #cfd6e4;
+    --color-bronze: var(--color-accent);
+    --color-primary: var(--color-accent);
+  }
+
+  .tile[data-tone='navy'] :global(a) {
+    color: var(--color-accent);
+  }
+
+  .tile[data-tone='alert'] {
+    border-color: #f1c9c3;
   }
 
   @media (min-width: 40rem) {

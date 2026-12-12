@@ -83,7 +83,7 @@ import { navigation, practice } from '../data/practice';
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(251 252 251 / 0.92);
+    background: rgb(247 244 238 / 0.92);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--color-border);
   }
@@ -103,7 +103,9 @@ import { navigation, practice } from '../data/practice';
     gap: var(--space-sm);
     color: var(--color-text);
     text-decoration: none;
-    font-weight: 700;
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    font-weight: 600;
   }
 
   .site-nav {
@@ -132,6 +134,28 @@ import { navigation, practice } from '../data/practice';
 
   .nav-cta {
     font-size: var(--text-sm);
+  }
+
+  /* Desktop: Links in einer dezenten Pille, wie ein ruhiges Bedienelement */
+  @media (min-width: 52.01rem) {
+    .site-nav ul {
+      gap: 0;
+      padding: 0.3rem;
+      background: rgb(20 28 46 / 0.05);
+      border-radius: 999px;
+    }
+
+    .site-nav ul a {
+      display: block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+    }
+
+    .site-nav ul a:hover {
+      background: var(--color-surface);
+      text-decoration: none;
+    }
   }
 
   .menu-toggle {

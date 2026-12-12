@@ -3,9 +3,7 @@
  * Feste Aktionsleiste am unteren Rand, nur auf dem Handy.
  * Reines CSS, kein JavaScript: Anrufen und Termin sind immer einen Daumen entfernt.
  */
-import { practice } from '../data/practice';
-
-const appointmentHref = `mailto:${practice.email}?subject=${encodeURIComponent('Terminanfrage')}`;
+import { appointmentHref, practice } from '../data/practice';
 ---
 
 <nav class="mobile-actions" aria-label="Schnellkontakt">
@@ -22,7 +20,7 @@ const appointmentHref = `mailto:${practice.email}?subject=${encodeURIComponent('
     grid-template-columns: 1fr 1fr;
     gap: var(--space-xs);
     padding: var(--space-xs) var(--space-md) calc(var(--space-xs) + env(safe-area-inset-bottom));
-    background: rgb(251 252 251 / 0.95);
+    background: rgb(247 244 238 / 0.95);
     backdrop-filter: blur(8px);
     border-top: 1px solid var(--color-border);
   }
